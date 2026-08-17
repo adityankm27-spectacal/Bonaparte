@@ -4,7 +4,7 @@ import { useStore } from '../store/StoreContext';
 import type { PhysiqueKey, DietType, Cuisine, NutritionSettings } from '../types';
 import {
   PHYSIQUES, PHYSIQUE_BY_KEY, nutritionTargets, targetWeightRange,
-  buildPlan, MEALS, MEAL_LABEL, MEAL_EMOJI, dietLabel, cuisineLabel,
+  buildPlan, MEAL_LABEL, MEAL_EMOJI, dietLabel, cuisineLabel,
 } from '../lib/nutrition';
 
 const DIETS: DietType[] = ['nonveg', 'egg', 'veg', 'vegan'];

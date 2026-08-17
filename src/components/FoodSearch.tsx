@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FoodItem, FoodEntry } from '../types';
-import { searchFoods, portionMacros, FOOD_PROVIDER } from '../lib/foodApi';
+import { searchFoods, portionMacros } from '../lib/foodApi';
 import { matchCountableUnit } from '../data/countableUnits';
 import { matchCuratedFoods } from '../data/curatedFoods';
 import { uid, useStore } from '../store/StoreContext';

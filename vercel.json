@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/off/:path*", "destination": "https://search.openfoodfacts.org/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

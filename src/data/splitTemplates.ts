@@ -1,4 +1,3 @@
-import type { MuscleGroup } from '../types';
 import { EXERCISE_BY_ID } from './exercises';
 
 /** A template references exercises by id + target sets/reps */
