@@ -4,7 +4,7 @@ import ProfileForm from '../components/ProfileForm';
 import { bmr, maintenanceCalories, targetCalories, ACTIVITY, GOAL_ADJUST } from '../lib/calories';
 
 export default function Profile() {
-  const { profile, setProfile, workouts, splits, reset } = useStore();
+  const { profile, setProfile, workouts, splits, reset, isCloudSynced, signOutUser } = useStore();
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState(false);
   if (!profile) return null;
@@ -41,11 +41,16 @@ export default function Profile() {
           </div>
 
           <button className="btn block mt24" onClick={() => setEditing(true)}>Edit profile</button>
+          {isCloudSynced && (
+            <button className="btn ghost block mt12" onClick={() => signOutUser()}>Sign out</button>
+          )}
           <button className="btn ghost block mt12" style={{ color: 'var(--bad)' }}
             onClick={() => { if (confirm('Erase all data and start over?')) reset(); }}>
             Reset all data
           </button>
-          <p className="tiny mute2 mt16" style={{ textAlign: 'center' }}>🌙 THE ULTIMATE · data stored on this device</p>
+          <p className="tiny mute2 mt16" style={{ textAlign: 'center' }}>
+            🌙 THE ULTIMATE · {isCloudSynced ? 'synced to your account' : 'data stored on this device'}
+          </p>
         </>
       ) : (
         <>

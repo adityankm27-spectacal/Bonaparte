@@ -30,3 +30,7 @@ dist-ssr
 # unrelated local scratch files
 browser_history_stack
 browser_history_stack.c
+
+# local env backups
+.env.local.bak
+.env*.bak

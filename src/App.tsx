@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useStore } from './store/StoreContext';
 import BottomNav from './components/BottomNav';
+import SignIn from './screens/SignIn';
 import Onboarding from './screens/Onboarding';
 import Home from './screens/Home';
 import Splits from './screens/Splits';
@@ -13,9 +14,22 @@ import DietScreen from './screens/DietScreen';
 import NutritionSetup from './screens/NutritionSetup';
 
 export default function App() {
-  const { profile } = useStore();
+  const { profile, needsAuth, loading } = useStore();
   const loc = useLocation();
   const hideNav = loc.pathname.startsWith('/session') || loc.pathname === '/onboarding';
+
+  if (needsAuth) {
+    return <div className="app-frame"><SignIn /></div>;
+  }
+  if (loading) {
+    return (
+      <div className="app-frame">
+        <div className="screen" style={{ display: 'grid', placeItems: 'center', minHeight: '100vh' }}>
+          <span className="muted small">Loading your data…</span>
+        </div>
+      </div>
+    );
+  }
 
   if (!profile && loc.pathname !== '/onboarding') {
     return <div className="app-frame"><Onboarding /></div>;
